@@ -14,31 +14,35 @@
 
 <body>
 
-    <header class=" bg-[#183d2d]">
 
-        <div class="logo">
+    <header class="flex justify-between items-center bg-[#183d2d] px-8 py-3">
+
+        <div class="logo flex items-center shrink-0">
             <h1>
-                <img src="images/FloraDesk Greenhouse Nursery Logo.png" alt="FloraDesk">
+                <img src="images/FloraDesk Greenhouse Nursery Logo.png" alt="FloraDesk" class="w-40 h-auto">
             </h1>
         </div>
 
-        <nav class="navigation">
+        <nav class="navigation flex items-center gap-6 text-white">
 
-            <a href="#dashboard">
+            <a href="#dashboard" class="flex items-center gap-2 hover:text-[#B9E2A3] transition-colors">
+
                 <span class="material-symbols-outlined" aria-hidden="true">
                     dashboard
                 </span>
                 Tableau de bord
             </a>
 
-            <a href="#meteo">
+            <a href="#meteo" class="flex items-center gap-2 hover:text-[#B9E2A3] transition-colors">
+
                 <span class="material-symbols-outlined" aria-hidden="true">
                     partly_cloudy_day
                 </span>
                 Météo agricole
             </a>
 
-            <a href="#inventaire">
+            <a href="#inventaire" class="flex items-center gap-2 hover:text-[#B9E2A3] transition-colors">
+
                 <span class="material-symbols-outlined" aria-hidden="true">
                     inventory_2
                 </span>
@@ -48,15 +52,20 @@
         </nav>
 
         <div class="header-actions">
-            <a href="#ajoute" class="add-plant">
+
+            <a href="#ajoute"
+                class="add-plant flex items-center gap-2 bg-[#2F7D4D] text-white px-4 py-2 rounded-lg hover:bg-[#39654D]">
+
                 <span class="material-symbols-outlined" aria-hidden="true">
                     add
                 </span>
                 Ajouter une plante
             </a>
+
         </div>
 
     </header>
+
 
     <main class="bg-[#986414]">
 
