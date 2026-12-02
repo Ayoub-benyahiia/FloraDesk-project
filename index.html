@@ -5,44 +5,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="stylesheet" href="style.css">
+
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <title>FloraDesk</title>
 </head>
 
 <body>
 
+    <!-- ================= HEADER ================= -->
 
-    <header class="flex justify-between items-center bg-[#183d2d] px-8 py-3">
+    <header>
 
-        <div class="logo flex items-center shrink-0">
+        <div class="logo">
             <h1>
-                <img src="images/FloraDesk Greenhouse Nursery Logo.png" alt="FloraDesk" class="w-40 h-auto">
+                <img src="images/FloraDesk Greenhouse Nursery Logo.png" alt="FloraDesk">
             </h1>
         </div>
 
-        <nav class="navigation flex items-center gap-6 text-white">
+        <nav class="navigation">
 
-            <a href="#dashboard" class="flex items-center gap-2 hover:text-[#B9E2A3] transition-colors">
-
+            <a href="#dashboard">
                 <span class="material-symbols-outlined" aria-hidden="true">
                     dashboard
                 </span>
                 Tableau de bord
             </a>
 
-            <a href="#meteo" class="flex items-center gap-2 hover:text-[#B9E2A3] transition-colors">
-
+            <a href="#meteo">
                 <span class="material-symbols-outlined" aria-hidden="true">
                     partly_cloudy_day
                 </span>
                 Météo agricole
             </a>
 
-            <a href="#inventaire" class="flex items-center gap-2 hover:text-[#B9E2A3] transition-colors">
-
+            <a href="#inventaire">
                 <span class="material-symbols-outlined" aria-hidden="true">
                     inventory_2
                 </span>
@@ -53,9 +52,7 @@
 
         <div class="header-actions">
 
-            <a href="#ajoute"
-                class="add-plant flex items-center gap-2 bg-[#2F7D4D] text-white px-4 py-2 rounded-lg hover:bg-[#39654D]">
-
+            <a href="#ajoute" class="add-plant">
                 <span class="material-symbols-outlined" aria-hidden="true">
                     add
                 </span>
@@ -67,91 +64,122 @@
     </header>
 
 
-    <main class="bg-[#986414]">
+    <!-- ================= MAIN ================= -->
+
+    <main>
 
         <div class="overview">
 
-            <section id="dashboard">
+            <!-- ================= DASHBOARD ================= -->
 
-                <div>
+            <section id="dashboard" class="dash-section">
+
+                <div class="dash-title-box">
                     <h2>Tableau de bord</h2>
                     <p>Vue globale de votre stock en pépinière.</p>
                 </div>
 
-                <div>
+                <div class="dash-cards-container">
 
-                    <div id="total-references">
+                    <div id="total-references" class="dash-card">
+
                         <span class="material-symbols-outlined">
                             potted_plant
                         </span>
 
                         <h3>Références</h3>
-                        <p>120</p>
-                        <p>Nombre de fiches de plantes</p>
+                        <p class="dash-val">120</p>
+                        <p class="dash-sub">Nombre de fiches de plantes</p>
+
                     </div>
 
-                    <div id="total-quantity">
+                    <div id="total-quantity" class="dash-card">
+
                         <span class="material-symbols-outlined">
                             inventory_2
                         </span>
 
                         <h3>Quantité totale</h3>
-                        <p>— unités</p>
-                        <p>Nombre total de plantes en stock</p>
+                        <p class="dash-val">— unités</p>
+                        <p class="dash-sub">Nombre total de plantes en stock</p>
+
                     </div>
 
-                    <div id="total-value">
+                    <div id="total-value" class="dash-card">
+
                         <span class="material-symbols-outlined">
                             payments
                         </span>
 
                         <h3>Valeur du stock</h3>
-                        <p>— DH</p>
-                        <p>Valeur financière de toutes les plantes</p>
+                        <p class="dash-val">— DH</p>
+                        <p class="dash-sub">Valeur financière de toutes les plantes</p>
+
                     </div>
 
                 </div>
 
             </section>
 
-            <section id="meteo">
 
-                <div>
+            <!-- ================= METEO ================= -->
+
+            <section id="meteo" class="meteo-section">
+
+                <div class="meteo-header">
 
                     <div>
                         <h2>Météo agricole</h2>
                     </div>
 
-                    <div>
+                    <div class="meteo-select-box">
+
                         <label for="city">Sélectionner une ville</label>
 
                         <select id="city" name="city">
-                            <option value="agadir">agadir</option>
+
+                            <option value="Agadir">Agadir</option>
                             <option value="laayoune">laayoune</option>
-                            <option value="youssoufia">youssoufia</option>
+                            <option value="Youssoufia">Youssoufia</option>
+
                         </select>
 
                     </div>
 
-                    <div class="weather-data">
+                </div>
 
-                        <div class="weather-item">
-                            <span class="material-symbols-outlined">thermostat</span>
-                            <p>Température</p>
-                            <p id="temperature">— °C</p>
-                        </div>
+                <div class="weather-data">
 
-                        <div class="weather-item">
-                            <span class="material-symbols-outlined">air</span>
-                            <p>Vent</p>
-                            <p id="wind">— km/h</p>
-                        </div>
+                    <div class="weather-item">
 
-                        <div class="weather-item">
-                            <span class="material-symbols-outlined">rainy</span>
-                            <p>Précipitations</p>
-                            <p id="precipitation">— mm</p>
-                        </div>
+                        <span class="material-symbols-outlined">
+                            thermostat
+                        </span>
+
+                        <p>Température</p>
+                        <p id="temperature">— °C</p>
+
+                    </div>
+
+                    <div class="weather-item">
+
+                        <span class="material-symbols-outlined">
+                            air
+                        </span>
+
+                        <p>Vent</p>
+                        <p id="wind">— km/h</p>
+
+                    </div>
+
+                    <div class="weather-item">
+
+                        <span class="material-symbols-outlined">
+                            rainy
+                        </span>
+
+                        <p>Précipitations</p>
+                        <p id="precipitation">— mm</p>
 
                     </div>
 
@@ -162,22 +190,186 @@
         </div>
 
 
+        <!-- ================= MANAGEMENT ================= -->
+
         <div class="management">
+
+            <!-- ================= INVENTAIRE ================= -->
+
+            <section id="inventaire" class="inventory-section">
+
+                <div class="inventory-header">
+
+                    <h2>Inventaire des plantes</h2>
+
+                    <p>Consulter et gérer les références en stock.</p>
+
+                </div>
+
+
+                <!-- Recherche, filtre et tri -->
+
+                <div id="inventory-toolbar">
+
+                    <div>
+
+                        <label for="search">Recherche</label>
+
+                        <input type="text" id="search"
+                            placeholder="Rechercher">
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="filter-category">Catégorie</label>
+
+                        <select id="filter-category">
+
+                            <option value="all">Toutes</option>
+
+                            <option value="Aromatique">
+                                Aromatique
+                            </option>
+
+                            <option value="Plante d'intérieur">
+                                Plante d'intérieur
+                            </option>
+
+                            <option value="Arbre fruitier">
+                                Arbre fruitier
+                            </option>
+
+                            <option value="Succulente">
+                                Succulente
+                            </option>
+
+                            <option value="Plante ornementale">
+                                Plante ornementale
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="sort">Trier par</label>
+
+                        <select id="sort">
+
+                            <option value="name-asc">
+                                Nom (A-Z)
+                            </option>
+
+                            <option value="name-desc">
+                                Nom (Z-A)
+                            </option>
+
+                            <option value="price-asc">
+                                Prix croissant
+                            </option>
+
+                            <option value="price-desc">
+                                Prix décroissant
+                            </option>
+
+                            <option value="stock-asc">
+                                Stock croissant
+                            </option>
+
+                            <option value="stock-desc">
+                                Stock décroissant
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Liste des plantes -->
+
+                <div id="plants-grid" class="plants-grid">
+
+                    <article class="plant-card">
+
+                        <div class="plant-image">
+
+                            <img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Menthe Verte">
+
+                        </div>
+
+
+                        <div class="plant-details">
+
+                            <div class="plant-info">
+
+                                <span>Aromatique</span>
+
+                                <h3>Menthe Verte</h3>
+
+                                <p>Mentha spicata</p>
+
+                                <p>Mi-ombre</p>
+
+                                <p>Arrosage fréquent</p>
+
+                            </div>
+
+
+                            <div class="plant-stock">
+
+                                <p>Stock : 46</p>
+
+                                <p>15 DH</p>
+
+                                <span>Stock disponible</span>
+
+                            </div>
+
+
+                            <div class="plant-actions">
+
+                                <button type="button">
+                                    Modifier
+                                </button>
+
+                                <button type="button">
+                                    Supprimer
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FORMULAIRE ================= -->
 
             <section id="ajoute" class="form-ajoute">
 
-                <div>
+                <div class="form-title-box">
                     <h2>+ Ajouter une plante</h2>
                     <p>Créer une nouvelle référence</p>
                 </div>
 
-                <form>
+                <form class="plant-form-box">
 
                     <div class="common-name">
 
                         <label for="name">Nom commun *</label>
 
-                        <input type="text" id="name" name="name" placeholder="Ex : Menthe Verte" required>
+                        <input type="text" id="name" name="name"
+                            placeholder="Ex : Menthe Verte" required>
 
                     </div>
 
@@ -188,8 +380,9 @@
                             Nom scientifique *
                         </label>
 
-                        <input type="text" id="scientificName" name="scientificName" placeholder="Ex : Mentha spicata"
-                            required>
+                        <input type="text" id="scientificName"
+                            name="scientificName"
+                            placeholder="Ex : Mentha spicata" required>
 
                     </div>
 
@@ -281,7 +474,9 @@
 
                         <label for="quantity">Quantité *</label>
 
-                        <input type="number" id="quantity" name="quantity" placeholder="0" min="0" step="1" required>
+                        <input type="number" id="quantity"
+                            name="quantity" placeholder="0"
+                            min="0" step="1" required>
 
                     </div>
 
@@ -292,7 +487,9 @@
                             Prix unitaire (DH) *
                         </label>
 
-                        <input type="number" id="price" name="price" placeholder="0.00" min="0" step="0.01" required>
+                        <input type="number" id="price"
+                            name="price" placeholder="0.00"
+                            min="0" step="0.01" required>
 
                     </div>
 
@@ -301,12 +498,14 @@
 
                         <label for="image">URL image</label>
 
-                        <input type="url" id="image" name="image" placeholder="https://...">
+                        <input type="url" id="image" name="image"
+                            placeholder="https://...">
 
                     </div>
 
 
-                    <div>
+                    <div class="form-btn-box">
+
                         <button type="submit">
                             Ajouter la plante
                         </button>
@@ -314,159 +513,10 @@
                         <button type="reset">
                             Réinitialiser
                         </button>
+
                     </div>
 
                 </form>
-
-            </section>
-
-            <section id="inventaire" class="inventory-section">
-
-                <div class="inventory-header">
-
-                    <h2>Inventaire des plantes</h2>
-
-                    <p>Consulter et gérer les références en stock.</p>
-
-                </div>
-
-                <div id="inventory-toolbar">
-
-                    <div>
-
-                        <span class="material-symbols-outlined">
-                            search
-                        </span>
-
-                        <label for="search"></label>
-
-                        <input type="text" id="search" placeholder="Rechercher">
-
-                    </div>
-
-                    <div>
-
-                        <label for="filter-category">Catégorie</label>
-
-                        <select id="filter-category">
-
-                            <option value="all">Toutes</option>
-
-                            <option value="Aromatique">
-                                Aromatique
-                            </option>
-
-                            <option value="Plante d'intérieur">
-                                Plante d'intérieur
-                            </option>
-
-                            <option value="Arbre fruitier">
-                                Arbre fruitier
-                            </option>
-
-                            <option value="Succulente">
-                                Succulente
-                            </option>
-
-                            <option value="Plante ornementale">
-                                Plante ornementale
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                    <div>
-
-                        <label for="sort">Trier par</label>
-
-                        <select id="sort">
-
-                            <option value="name-asc">
-                                Nom (A-Z)
-                            </option>
-
-                            <option value="name-desc">
-                                Nom (Z-A)
-                            </option>
-
-                            <option value="price-asc">
-                                Prix croissant
-                            </option>
-
-                            <option value="price-desc">
-                                Prix décroissant
-                            </option>
-
-                            <option value="stock-asc">
-                                Stock croissant
-                            </option>
-
-                            <option value="stock-desc">
-                                Stock décroissant
-                            </option>
-
-                        </select>
-
-                    </div>
-                </div>
-
-                <div id="plants-grid" class="plants-grid">
-
-                    <article class="plant-card">
-
-                        <div class="plant-image">
-
-                            <img src="URL_DE_L_IMAGE" alt="Menthe Verte">
-
-                        </div>
-
-
-                        <div class="plant-details">
-
-                            <div class="plant-info">
-
-                                <span>Aromatique</span>
-
-                                <h3>Menthe Verte</h3>
-
-                                <p>Mentha spicata</p>
-
-                                <p>Mi-ombre</p>
-
-                                <p>Arrosage fréquent</p>
-
-                            </div>
-
-
-                            <div class="plant-stock">
-
-                                <p>Stock : 46</p>
-
-                                <p>15 DH</p>
-
-                                <span>Stock disponible</span>
-
-                            </div>
-
-
-                            <div class="plant-actions">
-
-                                <button type="button">
-                                    Modifier
-                                </button>
-
-                                <button type="button">
-                                    Supprimer
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-                </div>
 
             </section>
 
@@ -474,12 +524,18 @@
 
     </main>
 
-    <footer class="bg-[#183d2d]">
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
 
         <div class="footer-left">
 
             <div>
-                <img src="images/FloraDesk Greenhouse Nursery Logo.png" alt="FloraDesk">
+
+                <img src="images/FloraDesk Greenhouse Nursery Logo.png"
+                    alt="FloraDesk">
+
             </div>
 
             <small>
