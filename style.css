@@ -311,6 +311,7 @@ header {
 
 /* Cartes des plantes */
 
+
 .plants-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -318,72 +319,40 @@ header {
 }
 
 .plant-card {
-    background-color: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    border: #1e4620 5px solid;
+
+   
+}
+/* .plant-card :hover{
+    
+    transform:translatey(-5%) */
+/* } */
+.plant-details{
+    padding: 30px;
 }
 
-.plant-image img {
+ .plant-actions{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 15px;
+      
+
+    }
+.plant-card img {
     width: 100%;
-    height: auto;
-    background-color: #ddd;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    
 }
 
-.plant-details {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
 
-.plant-info h3 {
-    font-size: 18px;
-    color: #1e4620;
-    margin: 3px 0;
-}
-
-.plant-info span {
-    font-size: 13px;
-    color: #2e6930;
-    font-weight: bold;
-}
-
-.plant-info p {
-    font-size: 14px;
-    color: #666;
-}
-
-.plant-stock {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid #eee;
-    padding-top: 10px;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.plant-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.plant-actions button {
-    flex: 1;
-    padding: 6px;
-    font-size: 13px;
-    cursor: pointer;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background-color: #fdfdfd;
-}
-
-.plant-actions button:hover {
-    background-color: #f0f0f0;
-}
 
 /* Footer */
 
@@ -413,4 +382,15 @@ footer {
 
 .footer-right small {
     color: #888;
+}
+
+.plant-card .img{
+    width: auto;
+    height: auto;
+    object-fit: cover;
+}
+.plant-card{
+width: 100%;
+height: 100%;
+
 }
