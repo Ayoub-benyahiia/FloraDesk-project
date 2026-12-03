@@ -85,11 +85,11 @@ async function renderPlants() {
 
                             <div class="plant-actions">
 
-                                <button type="button">
+                                <button type="button" class='edit-btn' data-id=${plant.id}>
                                     Modifier
                                 </button>
 
-                                <button type="button">
+                                <button type="button" class='delete-btn' data-id=${plant.id}>
                                     Supprimer
                                 </button>
 
@@ -121,6 +121,7 @@ function createPlant({ name, scientificName, category, exposition, watering, pri
         image: image
     };
     plants.push(plant);
+    console.log(plants);
     return plant;
 }
 
@@ -203,8 +204,16 @@ form.addEventListener("submit", function (event) {
 });
 
 
+function deletePlant(id){
+    const plantIndex = plants.findIndex((plant) => plant.id === id)
 
-const submitButton = document.getElementById('submit-button')
-console.log(submitButton)
+    if(plantIndex !== -1){
+        plants.splice(plantIndex,1)
+    };
+    renderPlants();
+    return plants
+}
+
+
 
 
