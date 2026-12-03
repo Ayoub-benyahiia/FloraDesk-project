@@ -1,8 +1,13 @@
 
 const plantsContainer = document.getElementById("plants-grid")
-console.log(plantsContainer);
+const form = document.querySelector(".plant-form-box");
+const nameInput = document.getElementById("name");
+const scientificNameInput = document.getElementById("scientificName");
+const quantityInput = document.getElementById('quantity');
+const priceInput = document.getElementById('price')
 
 
+console.log(nameInput)
 
 
 let plants = [];
@@ -17,7 +22,7 @@ async function plantsLoaded() {
         const data = await response.json()
 
         plants = data.plants;
-        console.log(plants)
+        // console.log(plants)
         renderPlants()
     }
     catch (error) {
@@ -91,9 +96,52 @@ async function renderPlants() {
             plantsContainer.appendChild(card);
         })
     }
-    catch(error){
+    catch (error) {
         console.log(error.message)
     }
 }
+
+
+
+
+
+const regexNom = /^[a-zA-Z]{3,}$/;
+const regexScientifique = /^[a-zA-Z ]{3,}$/;
+const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
+const regexQuatity = /^[1-9][0-9]*$/;
+
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const scientificName = scientificNameInput.value.trim();
+    const Prix = priceInput.value.trim();
+    const quatity = quantityInput.value.trim();
+
+    if (regexNom.test(name) === false) {
+        alert("Saisissez un nom valide.");
+        nameInput.focus();
+        return;
+    }
+
+    if (regexScientifique.test(scientificName) === false) {
+        alert("Saisissez un nom scientifique valide.");
+        scientificNameInput.focus();
+        return;
+    }
+    if (regexPrix.test(Prix) === false){
+        alert(" entrer un nombre valide");
+        priceInput.focus();
+        return
+    }
+    if (regexQuatity.test(quatity) === false){
+        alert("entrer a nomber valide ")
+        quantityInput.focus()
+        return
+    }
+
+    //   added the function of create a plant
+});
 
 
