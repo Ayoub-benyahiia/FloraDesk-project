@@ -362,7 +362,7 @@
                     <p>Créer une nouvelle référence</p>
                 </div>
 
-                <form class="plant-form-box">
+                <form class="plant-form-box" novalidate>
 
                     <div class="common-name">
 
@@ -499,14 +499,14 @@
                         <label for="image">URL image</label>
 
                         <input type="url" id="image" name="image"
-                            placeholder="https://...">
+                            placeholder="https://..." required>
 
                     </div>
 
 
                     <div class="form-btn-box">
 
-                        <button type="submit">
+                        <button type="submit" id="submit-button">
                             Ajouter la plante
                         </button>
 

@@ -1,11 +1,17 @@
 
 const plantsContainer = document.getElementById("plants-grid")
+
 const form = document.querySelector(".plant-form-box");
 const nameInput = document.getElementById("name");
 const scientificNameInput = document.getElementById("scientificName");
 const quantityInput = document.getElementById('quantity');
 const priceInput = document.getElementById('price')
 
+const categoryInput = document.getElementById('category')
+const expositionInput = document.getElementById('exposition')
+
+const wateringInput = document.getElementById('watering')
+const imageInput = document.getElementById('image')
 
 console.log(nameInput)
 
@@ -102,22 +108,42 @@ async function renderPlants() {
 }
 
 
+function createPlant({ name, scientificName, category, exposition, watering, price, quantity, image }) {
+    const plant = {
+        id: Date.now(),
+        name: name,
+        scientificName: scientificName,
+        category: category,
+        exposition: exposition,
+        watering: watering,
+        quantity: quantity,
+        price: price,
+        image: image
+    };
+    plants.push(plant);
+    return plant;
+}
 
 
-
-const regexNom = /^[a-zA-Z]{3,}$/;
-const regexScientifique = /^[a-zA-Z ]{3,}$/;
+const regexNom = /^[a-zA-ZÀ-ÿ '-]{3,}$/;
+const regexScientifique = /^[a-zA-Z -]{3,}$/;
 const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
-const regexQuatity = /^[1-9][0-9]*$/;
+const regexQuantity = /^[0-9]+$/;
+const regexUrl = /^https?:\/\/\S+$/;
 
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
+    const category = categoryInput.value
+    const imageURL = imageInput.value
+    const exposition = expositionInput.value
+    const watering = wateringInput.value
     const name = nameInput.value.trim();
     const scientificName = scientificNameInput.value.trim();
-    const Prix = priceInput.value.trim();
-    const quatity = quantityInput.value.trim();
+    const price = priceInput.value.trim();
+    const quantity = quantityInput.value.trim();
+
 
     if (regexNom.test(name) === false) {
         alert("Saisissez un nom valide.");
@@ -130,18 +156,55 @@ form.addEventListener("submit", function (event) {
         scientificNameInput.focus();
         return;
     }
-    if (regexPrix.test(Prix) === false){
+    if (regexPrix.test(price) === false) {
         alert(" entrer un nombre valide");
         priceInput.focus();
         return
     }
-    if (regexQuatity.test(quatity) === false){
+    if (regexQuantity.test(quantity) === false) {
         alert("entrer a nomber valide ")
         quantityInput.focus()
         return
     }
+    if (regexUrl.test(imageURL) === false) {
+        alert("entrer a nomber valide ")
+        imageInput.focus()
+        return
+    }
+    if (category === '') {
+        alert("dekhel category ")
+        categoryInput.focus()
+        return
+    }
+    if (exposition === '') {
+        alert("dekhel exposition ")
+        expositionInput.focus()
+        return
+    }
+    if (watering === '') {
+        alert("dekhel watering ")
+        wateringInput.focus()
+        return
+    }
 
-    //   added the function of create a plant
+    createPlant({
+        name: name,
+        scientificName: scientificName,
+        category: category,
+        exposition: exposition,
+        watering: watering,
+        quantity: Number(quantity),
+        price: Number(price),
+        image: imageURL
+    });
+
+    renderPlants();
+    form.reset();
 });
+
+
+
+const submitButton = document.getElementById('submit-button')
+console.log(submitButton)
 
 
