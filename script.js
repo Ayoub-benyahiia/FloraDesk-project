@@ -204,11 +204,11 @@ form.addEventListener("submit", function (event) {
 });
 
 
-function deletePlant(id){
+function deletePlant(id) {
     const plantIndex = plants.findIndex((plant) => plant.id === id)
 
-    if(plantIndex !== -1){
-        plants.splice(plantIndex,1)
+    if (plantIndex !== -1) {
+        plants.splice(plantIndex, 1)
     };
     renderPlants();
     return plants
@@ -216,4 +216,18 @@ function deletePlant(id){
 
 
 
+function eventClick() {
+    plantsContainer.addEventListener('click', function (event) {
+        console.log(event.target);
+        if (event.target.classList.contains("delete-btn")) {
+            const id = event.target.dataset.id;
+            deletePlant(id)
+        }
+        if(event.target.classList.contains("edit-btn")) {
+            const id = event.target.dataset.id;
+            modifierPlant(id)
+        }
+    })
+}
 
+eventClick()
