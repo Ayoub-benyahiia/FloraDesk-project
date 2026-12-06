@@ -394,3 +394,26 @@ width: 100%;
 height: 100%;
 
 }
+
+/* Dialog */
+#edit-dialog {
+    width: min(600px, 90vw);
+    max-height: 90vh;
+    box-sizing: border-box;
+    margin: auto;
+    padding: 25px;
+    border: none;
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+/* Background du dialog */
+#edit-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Titre du dialog */
+#edit-dialog h2 {
+    color: #16611a;
+    margin-bottom: 20px;
+}

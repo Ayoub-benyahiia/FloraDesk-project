@@ -1,7 +1,16 @@
 
 const plantsContainer = document.getElementById("plants-grid")
 
-const form = document.querySelector(".plant-form-box");
+// const form = document.querySelector(".plant-form-box");
+
+const dialog = document.getElementById('edit-dialog')
+const btnEngistrer = document.getElementById('edit-submit')
+const closeDialog = document.getElementById('close-dialog')
+const editForm = document.getElementById('edit-form')
+const form = document.getElementById('form')
+
+
+// console.log(form);
 const nameInput = document.getElementById("name");
 const scientificNameInput = document.getElementById("scientificName");
 const quantityInput = document.getElementById('quantity');
@@ -13,11 +22,11 @@ const expositionInput = document.getElementById('exposition')
 const wateringInput = document.getElementById('watering')
 const imageInput = document.getElementById('image')
 
-console.log(nameInput)
-
+// console.log(nameInput)
 
 let plants = [];
 
+// fetch plants 
 
 async function plantsLoaded() {
     try {
@@ -29,7 +38,7 @@ async function plantsLoaded() {
 
         plants = data.plants;
         // console.log(plants)
-        renderPlants()
+        renderPlants(plants)
     }
     catch (error) {
         console.log(error.message)
@@ -38,7 +47,8 @@ async function plantsLoaded() {
 plantsLoaded()
 
 
-async function renderPlants() {
+// function afichage des plants 
+async function renderPlants(plants) {
     try {
         plantsContainer.innerHTML = ""
 
@@ -107,6 +117,7 @@ async function renderPlants() {
     }
 }
 
+// function createPlant 
 
 function createPlant({ name, scientificName, category, exposition, watering, price, quantity, image }) {
     const plant = {
@@ -121,91 +132,99 @@ function createPlant({ name, scientificName, category, exposition, watering, pri
         image: image
     };
     plants.push(plant);
-    console.log(plants);
+    // console.log(plants);
     return plant;
 }
+// function formValidation +
+
+function formValidation() {
+
+    const regexNom = /^[a-zA-ZÀ-ÿ '-]{3,}$/;
+    const regexScientifique = /^[a-zA-Z -]{3,}$/;
+    const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
+    const regexQuantity = /^[0-9]+$/;
+    const regexUrl = /^https?:\/\/\S+$/;
 
 
-const regexNom = /^[a-zA-ZÀ-ÿ '-]{3,}$/;
-const regexScientifique = /^[a-zA-Z -]{3,}$/;
-const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
-const regexQuantity = /^[0-9]+$/;
-const regexUrl = /^https?:\/\/\S+$/;
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const category = categoryInput.value
+        const imageURL = imageInput.value
+        const exposition = expositionInput.value
+        const watering = wateringInput.value
+        const name = nameInput.value.trim();
+        const scientificName = scientificNameInput.value.trim();
+        const price = priceInput.value.trim();
+        const quantity = quantityInput.value.trim();
 
 
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
+        if (regexNom.test(name) === false) {
+            alert("Saisissez un nom valide.");
+            nameInput.focus();
+            return;
+        }
 
-    const category = categoryInput.value
-    const imageURL = imageInput.value
-    const exposition = expositionInput.value
-    const watering = wateringInput.value
-    const name = nameInput.value.trim();
-    const scientificName = scientificNameInput.value.trim();
-    const price = priceInput.value.trim();
-    const quantity = quantityInput.value.trim();
+        if (regexScientifique.test(scientificName) === false) {
+            alert("Saisissez un nom scientifique valide.");
+            scientificNameInput.focus();
+            return;
+        }
+        if (regexPrix.test(price) === false) {
+            alert(" entrer un nombre valide");
+            priceInput.focus();
+            return
+        }
+        if (regexQuantity.test(quantity) === false) {
+            alert("entrer a nomber valide ")
+            quantityInput.focus()
+            return
+        }
+        if (regexUrl.test(imageURL) === false) {
+            alert("entrer a nomber valide ")
+            imageInput.focus()
+            return
+        }
+        if (category === '') {
+            alert("dekhel category ")
+            categoryInput.focus()
+            return
+        }
+        if (exposition === '') {
+            alert("dekhel exposition ")
+            expositionInput.focus()
+            return
+        }
+        if (watering === '') {
+            alert("dekhel watering ")
+            wateringInput.focus()
+            return
+        }
+
+        createPlant({
+            name: name,
+            scientificName: scientificName,
+            category: category,
+            exposition: exposition,
+            watering: watering,
+            quantity: Number(quantity),
+            price: Number(price),
+            image: imageURL
+        });
 
 
-    if (regexNom.test(name) === false) {
-        alert("Saisissez un nom valide.");
-        nameInput.focus();
-        return;
-    }
 
-    if (regexScientifique.test(scientificName) === false) {
-        alert("Saisissez un nom scientifique valide.");
-        scientificNameInput.focus();
-        return;
-    }
-    if (regexPrix.test(price) === false) {
-        alert(" entrer un nombre valide");
-        priceInput.focus();
-        return
-    }
-    if (regexQuantity.test(quantity) === false) {
-        alert("entrer a nomber valide ")
-        quantityInput.focus()
-        return
-    }
-    if (regexUrl.test(imageURL) === false) {
-        alert("entrer a nomber valide ")
-        imageInput.focus()
-        return
-    }
-    if (category === '') {
-        alert("dekhel category ")
-        categoryInput.focus()
-        return
-    }
-    if (exposition === '') {
-        alert("dekhel exposition ")
-        expositionInput.focus()
-        return
-    }
-    if (watering === '') {
-        alert("dekhel watering ")
-        wateringInput.focus()
-        return
-    }
-
-    createPlant({
-        name: name,
-        scientificName: scientificName,
-        category: category,
-        exposition: exposition,
-        watering: watering,
-        quantity: Number(quantity),
-        price: Number(price),
-        image: imageURL
+        renderPlants();
+        form.reset();
     });
+}
 
-    renderPlants();
-    form.reset();
-});
+formValidation()
 
 
+// delete plants function 
 function deletePlant(id) {
-    const plantIndex = plants.findIndex((plant) => plant.id === id)
+    const plantIndex = plants.findIndex((plant) => plant.id == id)
 
     if (plantIndex !== -1) {
         plants.splice(plantIndex, 1)
@@ -214,20 +233,54 @@ function deletePlant(id) {
     return plants
 }
 
+// function of modifierPlant 
+function modifierPlant(plantId, change) {
+
+    const plant = plants.find((plant) => {
+        return plant.id == plantId
+    });
+    // console.log(plant)
+    Object.assign(plant, change);
+    // console.log(change);
+    // console.log(plant);
+    return
+};
 
 
-function eventClick() {
-    plantsContainer.addEventListener('click', function (event) {
-        console.log(event.target);
-        if (event.target.classList.contains("delete-btn")) {
-            const id = event.target.dataset.id;
-            deletePlant(id)
-        }
-        if(event.target.classList.contains("edit-btn")) {
-            const id = event.target.dataset.id;
-            modifierPlant(id)
-        }
-    })
-}
 
-eventClick()
+// event clickk pour now the target id 
+let plantId = null;
+
+plantsContainer.addEventListener('click', function (event) {
+    console.log(event.target);
+    if (event.target.classList.contains("delete-btn")) {
+        const id = event.target.dataset.id;
+        deletePlant(id)
+    }
+
+    if (event.target.classList.contains("edit-btn")) {
+        const id = event.target.dataset.id;
+        plantId = id
+        dialog.showModal()
+        console.log(plantId);
+
+
+    }
+})
+
+
+
+btnEngistrer.addEventListener('click', function (e) {
+    e.preventDefault()
+    const data = new FormData(editForm);
+    // console.log(data);
+    const entries = data.entries();
+    const change = Object.fromEntries(entries);
+    modifierPlant(plantId, change)
+    renderPlants(plants)
+    dialog.close()
+})
+
+closeDialog.addEventListener('click',function(){
+    dialog.close()
+})
