@@ -13,13 +13,6 @@ const temperature = document.getElementById('temperature')
 const wind = document.getElementById('wind')
 const precipitation = document.getElementById('precipitation')
 
-console.log(temperature);
-console.log(wind);
-console.log(precipitation);
-
-
-
-
 
 const selectedCity = document.getElementById('city')
 
@@ -364,11 +357,18 @@ async function fetchMeteo(latitude, longitude) {
             throw new Error("ERROR", message.status);
         }
         const data = await response.json()
-        
-        console.log(data.current.temperature_2m);
+        let temP = data.current.temperature_2m
+        let winD = data.current.wind_speed_10m
+        let precip = data.current.precipitation
+
+        temperature.textContent = temP
+        wind.textContent = winD
+        precipitation.textContent = precip
 
     } catch (error) {
         console.log(error.message);
     }
 }
+
+
 

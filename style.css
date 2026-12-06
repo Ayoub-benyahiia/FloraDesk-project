@@ -417,3 +417,22 @@ height: 100%;
     color: #16611a;
     margin-bottom: 20px;
 }
+
+
+.temperature{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wind{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.precipitation{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}

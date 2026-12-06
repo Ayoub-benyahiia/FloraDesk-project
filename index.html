@@ -135,7 +135,7 @@
                     <div class="meteo-select-box">
 
                         <label for="city">Sélectionner une ville</label>
-                        
+
                         <select id="city" name="city">
 
                             <option value="DEFAULT" selected disabled>Toutes</option>
@@ -255,7 +255,11 @@
                         </span>
 
                         <p>Température</p>
-                        <p id="temperature">— °C</p>
+                        <div class="temperature">
+                            <p id="temperature"></p>
+                            <span id="temperature">°C</span>
+                        </div>
+
 
                     </div>
 
@@ -266,7 +270,11 @@
                         </span>
 
                         <p>Vent</p>
-                        <p id="wind">— km/h</p>
+                        <div class="wind">
+                            <p id="wind"></p>
+                            <span id="wind">km/h</span>
+                        </div>
+
 
                     </div>
 
@@ -277,7 +285,11 @@
                         </span>
 
                         <p>Précipitations</p>
-                        <p id="precipitation">— mm</p>
+                        <div class="precipitation">
+                            <p id="precipitation"></p>
+                            <span id="precipitation">mm</span>
+                        </div>
+
 
                     </div>
 
