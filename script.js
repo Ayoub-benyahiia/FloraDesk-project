@@ -9,6 +9,17 @@ const closeDialog = document.getElementById('close-dialog')
 const editForm = document.getElementById('edit-form')
 const form = document.getElementById('form')
 
+const temperature = document.getElementById('temperature')
+const wind = document.getElementById('wind')
+const precipitation = document.getElementById('precipitation')
+
+console.log(temperature);
+console.log(wind);
+console.log(precipitation);
+
+
+
+
 
 const selectedCity = document.getElementById('city')
 
@@ -313,32 +324,51 @@ selectedCity.addEventListener('change', function () {
     // console.log(city);
     // console.log(url);
     fetchCoordonnees(url)
-    
+
 })
+
+
 
 async function fetchCoordonnees(url) {
     try {
-        const response= await fetch(url)
-        if(!response.ok){
-            throw new Error("ERROR" ,response.status);
+        const response = await fetch(url)
+        if (!response.ok) {
+            throw new Error("ERROR", response.status);
         }
         const data = await response.json()
-        console.log(data);
+        let resulths = data.results
+        let latitude = resulths[0].latitude
+        let longitude = resulths[0].longitude
+
+        fetchMeteo(latitude, longitude)
+
+        // console.log(latitude);
+        // console.log(longitude);
+        // console.log(data);
+
     } catch (error) {
         console.log(error.message);
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 // 2 eme fetch using Forecast API to fetch informations of meteo
+const forecastApi = "https://api.open-meteo.com/v1/forecast";
+const weatherParams = "temperature_2m,wind_speed_10m,precipitation";
+
+async function fetchMeteo(latitude, longitude) {
+    try {
+        const response = await fetch(`${forecastApi}?latitude=${latitude}&longitude=${longitude}&current=${weatherParams}`);
+        // console.log(response);
+        
+        if (!response.ok) {
+            throw new Error("ERROR", message.status);
+        }
+        const data = await response.json()
+        
+        console.log(data.current.temperature_2m);
+
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+
