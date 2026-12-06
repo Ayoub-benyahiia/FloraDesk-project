@@ -10,6 +10,8 @@ const editForm = document.getElementById('edit-form')
 const form = document.getElementById('form')
 
 
+const selectedCity = document.getElementById('city')
+
 // console.log(form);
 const nameInput = document.getElementById("name");
 const scientificNameInput = document.getElementById("scientificName");
@@ -27,7 +29,7 @@ const editName = document.getElementById('edit-name')
 const editScientificName = document.getElementById('edit-scientificName')
 const editQuantity = document.getElementById('edit-quantity')
 const editPrice = document.getElementById('edit-price')
-
+const editImage = document.getElementById('edit-image')
 // console.log(nameInput)
 
 let plants = [];
@@ -220,7 +222,7 @@ function formValidation() {
 
 
 
-        renderPlants();
+        renderPlants(plants);
         form.reset();
     });
 }
@@ -235,7 +237,7 @@ function deletePlant(id) {
     if (plantIndex !== -1) {
         plants.splice(plantIndex, 1)
     };
-    renderPlants();
+    renderPlants(plants);
     return plants
 }
 
@@ -253,8 +255,6 @@ function modifierPlant(plantId, change) {
 };
 
 
-
-// event clickk pour now the target id 
 let plantId = null;
 
 plantsContainer.addEventListener('click', function (event) {
@@ -267,6 +267,7 @@ plantsContainer.addEventListener('click', function (event) {
     if (event.target.classList.contains("edit-btn")) {
         const id = event.target.dataset.id;
         plantId = id
+
         const plant = plants.find((plant) => {
             return plant.id == plantId
         })
@@ -274,18 +275,18 @@ plantsContainer.addEventListener('click', function (event) {
         let scientificName = plant.scientificName
         let quantity = plant.quantity
         let price = plant.price
+        let image = plant.image
         editName.setAttribute("placeholder", name)
-        editScientificName.setAttribute("placeholder",scientificName )
+        editScientificName.setAttribute("placeholder", scientificName)
         editQuantity.setAttribute("placeholder", quantity)
         editPrice.setAttribute("placeholder", price)
+        editImage.setAttribute("placeholder", image)
         dialog.showModal()
         console.log(plantId);
-
-
     }
 })
 
-
+// edit form buttun engistree et annulle
 
 btnEngistrer.addEventListener('click', function (e) {
     e.preventDefault()
@@ -302,3 +303,42 @@ closeDialog.addEventListener('click', function () {
     dialog.close()
 })
 
+
+//  Priemere fetch latitude and lantitude using Geocoding API
+const APIURL = "https://geocoding-api.open-meteo.com/v1/search";
+
+selectedCity.addEventListener('change', function () {
+    const city = selectedCity.value
+    const url = `${APIURL}?name=${city}&count=1&language=fr&countryCode=MA`;
+    // console.log(city);
+    // console.log(url);
+    fetchCoordonnees(url)
+    
+})
+
+async function fetchCoordonnees(url) {
+    try {
+        const response= await fetch(url)
+        if(!response.ok){
+            throw new Error("ERROR" ,response.status);
+        }
+        const data = await response.json()
+        console.log(data);
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 2 eme fetch using Forecast API to fetch informations of meteo
