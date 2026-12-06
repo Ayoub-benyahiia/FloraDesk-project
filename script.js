@@ -22,6 +22,12 @@ const expositionInput = document.getElementById('exposition')
 const wateringInput = document.getElementById('watering')
 const imageInput = document.getElementById('image')
 
+
+const editName = document.getElementById('edit-name')
+const editScientificName = document.getElementById('edit-scientificName')
+const editQuantity = document.getElementById('edit-quantity')
+const editPrice = document.getElementById('edit-price')
+
 // console.log(nameInput)
 
 let plants = [];
@@ -261,6 +267,17 @@ plantsContainer.addEventListener('click', function (event) {
     if (event.target.classList.contains("edit-btn")) {
         const id = event.target.dataset.id;
         plantId = id
+        const plant = plants.find((plant) => {
+            return plant.id == plantId
+        })
+        let name = plant.name
+        let scientificName = plant.scientificName
+        let quantity = plant.quantity
+        let price = plant.price
+        editName.setAttribute("placeholder", name)
+        editScientificName.setAttribute("placeholder",scientificName )
+        editQuantity.setAttribute("placeholder", quantity)
+        editPrice.setAttribute("placeholder", price)
         dialog.showModal()
         console.log(plantId);
 
@@ -281,6 +298,7 @@ btnEngistrer.addEventListener('click', function (e) {
     dialog.close()
 })
 
-closeDialog.addEventListener('click',function(){
+closeDialog.addEventListener('click', function () {
     dialog.close()
 })
+

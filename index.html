@@ -555,7 +555,7 @@
             <div class="common-name">
                 <label for="edit-name">Nom commun *</label>
 
-                <input type="text" id="edit-name" name="name" placeholder="Ex : Menthe Verte" required>
+                <input type="text" id="edit-name" name="name" placeholder="Ex : Menthe Verte" required readonly>
             </div>
 
             <div class="scientific-name">
@@ -564,13 +564,13 @@
                 </label>
 
                 <input type="text" id="edit-scientificName" name="scientificName" placeholder="Ex : Mentha spicata"
-                    required>
+                    required readonly>
             </div>
 
             <div class="category">
                 <label for="edit-category">Catégorie *</label>
 
-                <select id="edit-category" name="category" required>
+                <select id="edit-category" name="category" required disabled>
 
                     <option value="" disabled selected>Choisir</option>
 
@@ -596,7 +596,7 @@
             <div class="exposition">
                 <label for="edit-exposition">Exposition *</label>
 
-                <select id="edit-exposition" name="exposition" required>
+                <select id="edit-exposition" name="exposition" required disabled>
 
                     <option value="" disabled selected>Choisir</option>
 
@@ -612,7 +612,7 @@
             <div class="watering">
                 <label for="edit-watering">Arrosage *</label>
 
-                <select id="edit-watering" name="watering" required>
+                <select id="edit-watering" name="watering" required disabled>
 
                     <option value="" disabled selected>Choisir</option>
 
@@ -640,7 +640,7 @@
             <div class="image-url">
                 <label for="edit-image">URL image *</label>
 
-                <input type="url" id="edit-image" name="image" placeholder="https://..." required>
+                <input type="url" id="edit-image" name="image" placeholder="https://..." readonly>
             </div>
 
             <div class="form-btn-box">
