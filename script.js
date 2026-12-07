@@ -13,10 +13,8 @@ const temperature = document.getElementById('temperature')
 const wind = document.getElementById('wind')
 const precipitation = document.getElementById('precipitation')
 
-
 const selectedCity = document.getElementById('city')
 
-// console.log(form);
 const nameInput = document.getElementById("name");
 const scientificNameInput = document.getElementById("scientificName");
 const quantityInput = document.getElementById('quantity');
@@ -28,13 +26,11 @@ const expositionInput = document.getElementById('exposition')
 const wateringInput = document.getElementById('watering')
 const imageInput = document.getElementById('image')
 
-
 const editName = document.getElementById('edit-name')
 const editScientificName = document.getElementById('edit-scientificName')
 const editQuantity = document.getElementById('edit-quantity')
 const editPrice = document.getElementById('edit-price')
 const editImage = document.getElementById('edit-image')
-// console.log(nameInput)
 
 let plants = [];
 
@@ -377,11 +373,6 @@ async function fetchMeteo(latitude, longitude) {
 
 
 
-
-// let totalPlants = plants.length()
-// console.log(totalPlants);
-
-
 function KPIHandler(plants) {
     const totalPlants = document.getElementById('totale-plants');
     const QuantityTotal = document.getElementById('Q-totale');
@@ -419,9 +410,6 @@ function liveSearch(plants) {
             return matchesInput && matcheCategories
         })
         renderPlants(searchedPlants)
-
-        let sortInput = tri.value
-
 
 
         // Sort parte 
