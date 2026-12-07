@@ -51,8 +51,10 @@ async function plantsLoaded() {
         plants = data.plants;
         // console.log(plants)
         renderPlants(plants)
+        // sortHandler(data)
         KPIHandler(plants)
-        liveSearch(data.plants)
+        // sortHandlerAtoZ(plants)
+        liveSearch(plants)
     }
     catch (error) {
         console.log(error.message)
@@ -146,6 +148,7 @@ function createPlant({ name, scientificName, category, exposition, watering, pri
         image: image
     };
     plants.push(plant);
+    KPIHandler(plants)
     // console.log(plants);
     return plant;
 }
@@ -266,7 +269,7 @@ function modifierPlant(plantId, change) {
 let plantId = null;
 
 plantsContainer.addEventListener('click', function (event) {
-    console.log(event.target);
+    // console.log(event.target);
     if (event.target.classList.contains("delete-btn")) {
         const id = event.target.dataset.id;
         deletePlant(id)
@@ -392,27 +395,66 @@ function liveSearch(plants) {
     const ToolBar = document.getElementById('inventory-toolbar');
     const searchByName = document.getElementById('searchByName');
     const searchByCategory = document.getElementById('filter-category');
+    const tri = document.getElementById('sort');
 
+// search and categorie inputes 
     ToolBar.addEventListener('input', () => {
-        let inputValue = searchByName.value
+        let inputValue = searchByName.value.toLowerCase().trim()
         let CategoryInput = searchByCategory.value
-        console.log(inputValue);
-        console.log(CategoryInput);
-
 
         let searchedPlants = plants.filter((plant) => {
-            if (CategoryInput === "all") {
-                return plant.name.toLowerCase().trim().includes(inputValue)
-            }
-            else {
-                if (plant.name.includes(inputValue) && plant.category.includes(CategoryInput)) {
-                    return plant
-                }
-            }
+            let matchesInput = plant.name.toLowerCase().includes(inputValue) || plant.scientificName.toLowerCase().includes(inputValue)
+            let matcheCategories = CategoryInput === "all" || plant.category == CategoryInput
+
+            return matchesInput && matcheCategories
         })
         renderPlants(searchedPlants)
-        console.log(searchedPlants);
+
+        let sortInput = tri.value
+
+
+
+        // Sort parte 
+        tri.addEventListener("change",(e)=>{
+            if (e.target.value=="AZ") {
+                const sortedPlants = [...plants].sort((a, b) => a.name.localeCompare(b.name));
+                renderPlants(sortedPlants)
+                
+            }
+            if (e.target.value=="name-desc") {
+                let sort;
+                for (let index = 0; index < plants.length - 1; index++) {
+                    for (let j = 0; j < plants.length - 1; j++) {
+                        if (plants[j].name < plants[j + 1].name) {
+                            sort = plants[j].name
+                            plants[j].name = plants[j + 1].name
+                            plants[j + 1].name = sort
+                        }
+                    };
+                };
+                renderPlants(plants);
+            }
+            
+            if (e.target.value=="price-asc") {
+                const PlantsByPrixCroi = [...plants].sort((a, b) => a.price - b.price)
+                renderPlants(PlantsByPrixCroi);
+            }
+            if (e.target.value=="price-desc") {
+                const PlantsByPrixDeCroi = [...plants].sort((a, b) => b.price - a.price)
+                renderPlants(PlantsByPrixDeCroi);
+            }
+            if (e.target.value=="stock-asc") {
+                const PlantsByStockCroi = [...plants].sort((a, b) => a.price - b.price)
+                renderPlants(PlantsByStockCroi);
+            }
+            if (e.target.value=="stock-desc") {
+                const PlantsByStockDeCroi = [...plants].sort((a, b) => a.price - b.price)
+                renderPlants(PlantsByStockDeCroi);
+            }
+        })
+        // console.log(sortInput);
     })
+
 };
 
 
