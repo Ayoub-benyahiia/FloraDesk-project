@@ -51,6 +51,8 @@ async function plantsLoaded() {
         plants = data.plants;
         // console.log(plants)
         renderPlants(plants)
+        KPIHandler(plants)
+        liveSearch(data.plants)
     }
     catch (error) {
         console.log(error.message)
@@ -242,6 +244,7 @@ function deletePlant(id) {
         plants.splice(plantIndex, 1)
     };
     renderPlants(plants);
+    KPIHandler(plants);
     return plants
 }
 
@@ -253,6 +256,7 @@ function modifierPlant(plantId, change) {
     });
     // console.log(plant)
     Object.assign(plant, change);
+    KPIHandler(plants);
     // console.log(change);
     // console.log(plant);
     return
@@ -314,8 +318,6 @@ const APIURL = "https://geocoding-api.open-meteo.com/v1/search";
 selectedCity.addEventListener('change', function () {
     const city = selectedCity.value
     const url = `${APIURL}?name=${city}&count=1&language=fr&countryCode=MA`;
-    // console.log(city);
-    // console.log(url);
     fetchCoordonnees(url)
 
 })
@@ -352,7 +354,7 @@ async function fetchMeteo(latitude, longitude) {
     try {
         const response = await fetch(`${forecastApi}?latitude=${latitude}&longitude=${longitude}&current=${weatherParams}`);
         // console.log(response);
-        
+
         if (!response.ok) {
             throw new Error("ERROR", message.status);
         }
@@ -368,6 +370,36 @@ async function fetchMeteo(latitude, longitude) {
     } catch (error) {
         console.log(error.message);
     }
+}
+
+
+
+
+// let totalPlants = plants.length()
+// console.log(totalPlants);
+
+
+function KPIHandler(plants) {
+    const totalPlants = document.getElementById('totale-plants');
+    const QuantityTotal = document.getElementById('Q-totale');
+    const valeurOfStock = document.getElementById('Val-of-stock');
+
+    totalPlants.textContent = plants.length
+
+}
+
+ function liveSearch(plants) {
+    const searchByName = document.getElementById('searchByName')
+    searchByName.addEventListener('input', event => {
+        let inputValue = event.target.value.toLowerCase().trim()
+        console.log(inputValue);
+        // let searchedPlants = 
+        let searchedPlants = plants.filter((plant) =>  plant.name.toLowerCase().trim().includes(inputValue))
+        renderPlants(searchedPlants)
+        console.log(searchedPlants);
+
+    })
+
 }
 
 
