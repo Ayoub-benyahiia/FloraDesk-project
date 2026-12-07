@@ -389,6 +389,16 @@ function KPIHandler(plants) {
 
     totalPlants.textContent = plants.length
 
+    let totalQuantity = plants.reduce((sum, currentValue) => {
+        return sum + currentValue.quantity
+    }, 0)
+    QuantityTotal.textContent = totalQuantity
+
+    let valOfStock = plants.reduce((sum, currentValue) => {
+        return sum += Number(currentValue.quantity * currentValue.price)
+    }, 0)
+    valeurOfStock.textContent = valOfStock
+
 }
 
 function liveSearch(plants) {
@@ -397,7 +407,7 @@ function liveSearch(plants) {
     const searchByCategory = document.getElementById('filter-category');
     const tri = document.getElementById('sort');
 
-// search and categorie inputes 
+    // search and categorie inputes 
     ToolBar.addEventListener('input', () => {
         let inputValue = searchByName.value.toLowerCase().trim()
         let CategoryInput = searchByCategory.value
@@ -415,13 +425,13 @@ function liveSearch(plants) {
 
 
         // Sort parte 
-        tri.addEventListener("change",(e)=>{
-            if (e.target.value=="AZ") {
+        tri.addEventListener("change", (e) => {
+            if (e.target.value == "AZ") {
                 const sortedPlants = [...plants].sort((a, b) => a.name.localeCompare(b.name));
                 renderPlants(sortedPlants)
-                
+
             }
-            if (e.target.value=="name-desc") {
+            if (e.target.value == "name-desc") {
                 let sort;
                 for (let index = 0; index < plants.length - 1; index++) {
                     for (let j = 0; j < plants.length - 1; j++) {
@@ -434,20 +444,20 @@ function liveSearch(plants) {
                 };
                 renderPlants(plants);
             }
-            
-            if (e.target.value=="price-asc") {
+
+            if (e.target.value == "price-asc") {
                 const PlantsByPrixCroi = [...plants].sort((a, b) => a.price - b.price)
                 renderPlants(PlantsByPrixCroi);
             }
-            if (e.target.value=="price-desc") {
+            if (e.target.value == "price-desc") {
                 const PlantsByPrixDeCroi = [...plants].sort((a, b) => b.price - a.price)
                 renderPlants(PlantsByPrixDeCroi);
             }
-            if (e.target.value=="stock-asc") {
+            if (e.target.value == "stock-asc") {
                 const PlantsByStockCroi = [...plants].sort((a, b) => a.price - b.price)
                 renderPlants(PlantsByStockCroi);
             }
-            if (e.target.value=="stock-desc") {
+            if (e.target.value == "stock-desc") {
                 const PlantsByStockDeCroi = [...plants].sort((a, b) => a.price - b.price)
                 renderPlants(PlantsByStockDeCroi);
             }
