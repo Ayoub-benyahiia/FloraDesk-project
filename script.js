@@ -388,19 +388,36 @@ function KPIHandler(plants) {
 
 }
 
- function liveSearch(plants) {
-    const searchByName = document.getElementById('searchByName')
-    searchByName.addEventListener('input', event => {
-        let inputValue = event.target.value.toLowerCase().trim()
+function liveSearch(plants) {
+    const ToolBar = document.getElementById('inventory-toolbar');
+    const searchByName = document.getElementById('searchByName');
+    const searchByCategory = document.getElementById('filter-category');
+
+    ToolBar.addEventListener('input', () => {
+        let inputValue = searchByName.value
+        let CategoryInput = searchByCategory.value
         console.log(inputValue);
-        // let searchedPlants = 
-        let searchedPlants = plants.filter((plant) =>  plant.name.toLowerCase().trim().includes(inputValue))
+        console.log(CategoryInput);
+
+
+        let searchedPlants = plants.filter((plant) => {
+            if (CategoryInput === "all") {
+                return plant.name.toLowerCase().trim().includes(inputValue)
+            }
+            else {
+                if (plant.name.includes(inputValue) && plant.category.includes(CategoryInput)) {
+                    return plant
+                }
+            }
+        })
         renderPlants(searchedPlants)
         console.log(searchedPlants);
-
     })
+};
 
-}
+
+
+
 
 
 
