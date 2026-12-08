@@ -66,7 +66,10 @@ async function renderPlants(plants) {
 
         plants.forEach(plant => {
             const card = document.createElement('article');
-
+            let badge = "";
+            if (plant.quantity <= 5) {
+                badge = '<span class="stock-critique">Stock critique</span>';
+            }
             card.innerHTML = `
                     <article class="plant-card">
 
@@ -85,20 +88,20 @@ async function renderPlants(plants) {
 
                                 <h3>${plant.name}</h3>
 
-                                <p>${plant.scientificName}</p>
+                                <p> Scientific name: ${plant.scientificName}</p>
 
-                                <p>${plant.exposition}</p>
+                                <p> Exposition : ${plant.exposition}</p>
 
-                                <p>${plant.watering}</p>
+                                <p> Arrosage : ${plant.watering}</p>
 
                             </div>
 
 
                             <div class="plant-stock">
 
-                                <p>Stock : ${plant.quantity}</p>
+                                <p>Stock : ${plant.quantity}${badge}</p>
 
-                                <p>${plant.price} DH</p>
+                                <p> Price: ${plant.price} DH</p>
 
                                 <span>Stock disponible</span>
 
@@ -415,7 +418,7 @@ function liveSearch(plants) {
         // Sort parte 
         tri.addEventListener("change", (e) => {
             if (e.target.value == "AZ") {
-                const sortedPlants = [...plants].sort((a, b) => a.name.localeCompare(b.name));
+                const sortedPlants = [...plants].sort((a, b) => { return a.name.localeCompare(b.name) });
                 renderPlants(sortedPlants)
 
             }
@@ -456,8 +459,8 @@ function liveSearch(plants) {
 };
 
 
-
-
-
-
-
+function HandlStock(stock) {
+    if (stock === 0) {
+        return
+    }
+}
