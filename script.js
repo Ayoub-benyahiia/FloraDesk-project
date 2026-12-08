@@ -31,6 +31,7 @@ const editScientificName = document.getElementById('edit-scientificName')
 const editQuantity = document.getElementById('edit-quantity')
 const editPrice = document.getElementById('edit-price')
 const editImage = document.getElementById('edit-image')
+const editCategory = document.getElementById('edit-category')
 
 let plants = [];
 
@@ -66,7 +67,10 @@ async function renderPlants(plants) {
 
         plants.forEach(plant => {
             const card = document.createElement('article');
-
+            let badge = "";
+            if (plant.quantity <= 5) {
+                badge = '<span class="stock-critique">Stock critique</span>';
+            }
             card.innerHTML = `
                     <article class="plant-card">
 
@@ -85,22 +89,20 @@ async function renderPlants(plants) {
 
                                 <h3>${plant.name}</h3>
 
-                                <p>${plant.scientificName}</p>
+                                <p> Scientific name: ${plant.scientificName}</p>
 
-                                <p>${plant.exposition}</p>
+                                <p> Exposition : ${plant.exposition}</p>
 
-                                <p>${plant.watering}</p>
+                                <p> Arrosage : ${plant.watering}</p>
 
                             </div>
 
 
                             <div class="plant-stock">
 
-                                <p>Stock : ${plant.quantity}</p>
+                                <p>Stock : ${plant.quantity}${badge}</p>
 
-                                <p>${plant.price} DH</p>
-
-                                <span>Stock disponible</span>
+                                <p> Price: ${plant.price} DH</p>
 
                             </div>
 
@@ -149,16 +151,14 @@ function createPlant({ name, scientificName, category, exposition, watering, pri
     return plant;
 }
 // function formValidation +
+const regexNom = /^[a-zA-ZÀ-ÿ '-]{3,}$/;
+const regexScientifique = /^[a-zA-Z -]{3,}$/;
+const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
+const regexQuantity = /^[0-9]+$/;
+const regexUrl = /^https?:\/\/\S+$/;
+
 
 function formValidation() {
-
-    const regexNom = /^[a-zA-ZÀ-ÿ '-]{3,}$/;
-    const regexScientifique = /^[a-zA-Z -]{3,}$/;
-    const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
-    const regexQuantity = /^[0-9]+$/;
-    const regexUrl = /^https?:\/\/\S+$/;
-
-
     form.addEventListener("submit", (event) => {
         event.preventDefault();
 
@@ -173,43 +173,43 @@ function formValidation() {
 
 
         if (regexNom.test(name) === false) {
-            alert("Saisissez un nom valide.");
+            confirm("Saisissez un nom commun valide d’au moins trois caractères.");
             nameInput.focus();
             return;
         }
 
         if (regexScientifique.test(scientificName) === false) {
-            alert("Saisissez un nom scientifique valide.");
+            confirm("Saisissez un nom scientifique valide d’au moins trois caractères.");
             scientificNameInput.focus();
             return;
         }
         if (regexPrix.test(price) === false) {
-            alert(" entrer un nombre valide");
+            confirm("Saisissez un prix supérieur ou égal à zéro, par exemple 61 ou 61.50.");
             priceInput.focus();
             return
         }
         if (regexQuantity.test(quantity) === false) {
-            alert("entrer a nomber valide ")
+            confirm("Saisissez une quantité entière supérieure ou égale à zéro.");
             quantityInput.focus()
             return
         }
         if (regexUrl.test(imageURL) === false) {
-            alert("entrer a nomber valide ")
+            confirm("Saisissez une URL d’image commençant par http:// ou https:// et ne contenant aucun espace.");
             imageInput.focus()
             return
         }
         if (category === '') {
-            alert("dekhel category ")
+            confirm("Sélectionnez une catégorie.");
             categoryInput.focus()
             return
         }
         if (exposition === '') {
-            alert("dekhel exposition ")
+            confirm("Sélectionnez un type d’exposition.");
             expositionInput.focus()
             return
         }
         if (watering === '') {
-            alert("dekhel watering ")
+            confirm("Sélectionnez un niveau d’arrosage.");
             wateringInput.focus()
             return
         }
@@ -268,7 +268,18 @@ plantsContainer.addEventListener('click', function (event) {
     // console.log(event.target);
     if (event.target.classList.contains("delete-btn")) {
         const id = event.target.dataset.id;
-        deletePlant(id)
+        Swal.fire({
+            title: "Supprimer cette plante ?",
+            text: "Cette action est irréversible.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Oui, supprimer",
+            cancelButtonText: "Annuler"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                deletePlant(id);
+            }
+        });
     }
 
     if (event.target.classList.contains("edit-btn")) {
@@ -278,34 +289,60 @@ plantsContainer.addEventListener('click', function (event) {
         const plant = plants.find((plant) => {
             return plant.id == plantId
         })
+
         let name = plant.name
         let scientificName = plant.scientificName
         let quantity = plant.quantity
         let price = plant.price
         let image = plant.image
-        editName.setAttribute("placeholder", name)
-        editScientificName.setAttribute("placeholder", scientificName)
-        editQuantity.setAttribute("placeholder", quantity)
-        editPrice.setAttribute("placeholder", price)
-        editImage.setAttribute("placeholder", image)
+        let Category = plant.category
+
+        editName.value = name
+        editScientificName.value = scientificName
+        editQuantity.value = quantity
+        editCategory.value = Category
+        editPrice.value = price
+        editImage.value = image
         dialog.showModal()
         console.log(plantId);
     }
 })
 
 // edit form buttun engistree et annulle
-
+// enregistrer form of edit 
 btnEngistrer.addEventListener('click', function (e) {
     e.preventDefault()
-    const data = new FormData(editForm);
-    // console.log(data);
-    const entries = data.entries();
-    const change = Object.fromEntries(entries);
-    modifierPlant(plantId, change)
-    renderPlants(plants)
-    dialog.close()
-})
+    if (regexQuantity.test(editQuantity.value) === false) {
+        confirm("Saisissez une quantité entière supérieure ou égale à zéro.")
+        editQuantity.focus()
+        return
+    }
+    if (regexPrix.test(editPrice.value) === false) {
+        confirm("Saisissez un prix supérieur ou égal à zéro, par exemple 61 ou 61.50.");
+        editPrice.focus();
+        return
+    }
+    Swal.fire({
+        target :dialog,
+        title: "Enregistrer les modifications ?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Oui, enregistrer",
+        cancelButtonText: "Annuler"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const data = new FormData(editForm);
+            const entries = data.entries();
+            const change = Object.fromEntries(entries);
 
+            modifierPlant(plantId, change)
+            renderPlants(plants)
+            dialog.close()
+        }
+    });
+
+})
+// button anulle 
 closeDialog.addEventListener('click', function () {
     dialog.close()
 })
@@ -415,22 +452,15 @@ function liveSearch(plants) {
         // Sort parte 
         tri.addEventListener("change", (e) => {
             if (e.target.value == "AZ") {
-                const sortedPlants = [...plants].sort((a, b) => a.name.localeCompare(b.name));
+                const sortedPlants = [...plants].sort((a, b) => { return a.name.localeCompare(b.name) });
                 renderPlants(sortedPlants)
 
             }
             if (e.target.value == "name-desc") {
-                let sort;
-                for (let index = 0; index < plants.length - 1; index++) {
-                    for (let j = 0; j < plants.length - 1; j++) {
-                        if (plants[j].name < plants[j + 1].name) {
-                            sort = plants[j].name
-                            plants[j].name = plants[j + 1].name
-                            plants[j + 1].name = sort
-                        }
-                    };
-                };
-                renderPlants(plants);
+                const sortedPlants = [...plants].sort((a, b) => {
+                    return b.name.localeCompare(a.name);
+                });
+                renderPlants(sortedPlants);
             }
 
             if (e.target.value == "price-asc") {
@@ -442,11 +472,11 @@ function liveSearch(plants) {
                 renderPlants(PlantsByPrixDeCroi);
             }
             if (e.target.value == "stock-asc") {
-                const PlantsByStockCroi = [...plants].sort((a, b) => a.price - b.price)
+                const PlantsByStockCroi = [...plants].sort((a, b) => a.quantity - b.quantity)
                 renderPlants(PlantsByStockCroi);
             }
             if (e.target.value == "stock-desc") {
-                const PlantsByStockDeCroi = [...plants].sort((a, b) => a.price - b.price)
+                const PlantsByStockDeCroi = [...plants].sort((a, b) => b.quantity - a.quantity)
                 renderPlants(PlantsByStockDeCroi);
             }
         })
@@ -454,10 +484,3 @@ function liveSearch(plants) {
     })
 
 };
-
-
-
-
-
-
-
