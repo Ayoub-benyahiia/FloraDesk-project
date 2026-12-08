@@ -176,43 +176,43 @@ function formValidation() {
 
 
         if (regexNom.test(name) === false) {
-            alert("Saisissez un nom valide.");
+            confirm("Saisissez un nom commun valide d’au moins trois caractères.");
             nameInput.focus();
             return;
         }
 
         if (regexScientifique.test(scientificName) === false) {
-            alert("Saisissez un nom scientifique valide.");
+            confirm("Saisissez un nom scientifique valide d’au moins trois caractères.");
             scientificNameInput.focus();
             return;
         }
         if (regexPrix.test(price) === false) {
-            alert(" entrer un nombre valide");
+            confirm("Saisissez un prix supérieur ou égal à zéro, par exemple 61 ou 61.50.");
             priceInput.focus();
             return
         }
         if (regexQuantity.test(quantity) === false) {
-            alert("entrer a nomber valide ")
+            confirm("Saisissez une quantité entière supérieure ou égale à zéro.");
             quantityInput.focus()
             return
         }
         if (regexUrl.test(imageURL) === false) {
-            alert("entrer a nomber valide ")
+            confirm("Saisissez une URL d’image commençant par http:// ou https:// et ne contenant aucun espace.");
             imageInput.focus()
             return
         }
         if (category === '') {
-            alert("dekhel category ")
+            confirm("Sélectionnez une catégorie.");
             categoryInput.focus()
             return
         }
         if (exposition === '') {
-            alert("dekhel exposition ")
+            confirm("Sélectionnez un type d’exposition.");
             expositionInput.focus()
             return
         }
         if (watering === '') {
-            alert("dekhel watering ")
+            confirm("Sélectionnez un niveau d’arrosage.");
             wateringInput.focus()
             return
         }
@@ -281,23 +281,27 @@ plantsContainer.addEventListener('click', function (event) {
         const plant = plants.find((plant) => {
             return plant.id == plantId
         })
+
         let name = plant.name
         let scientificName = plant.scientificName
         let quantity = plant.quantity
         let price = plant.price
         let image = plant.image
-        editName.setAttribute("placeholder", name)
-        editScientificName.setAttribute("placeholder", scientificName)
-        editQuantity.setAttribute("placeholder", quantity)
-        editPrice.setAttribute("placeholder", price)
-        editImage.setAttribute("placeholder", image)
+        let Category = plant.category
+
+        editName.value = name
+        editScientificName.value = scientificName
+        editQuantity.value = quantity
+
+        editPrice.value = price
+        editImage.value = image
         dialog.showModal()
         console.log(plantId);
     }
 })
 
 // edit form buttun engistree et annulle
-
+// enregistrer form of edit 
 btnEngistrer.addEventListener('click', function (e) {
     e.preventDefault()
     const data = new FormData(editForm);
@@ -308,7 +312,7 @@ btnEngistrer.addEventListener('click', function (e) {
     renderPlants(plants)
     dialog.close()
 })
-
+// button anulle 
 closeDialog.addEventListener('click', function () {
     dialog.close()
 })
@@ -423,16 +427,9 @@ function liveSearch(plants) {
 
             }
             if (e.target.value == "name-desc") {
-                let sort;
-                for (let index = 0; index < plants.length - 1; index++) {
-                    for (let j = 0; j < plants.length - 1; j++) {
-                        if (plants[j].name < plants[j + 1].name) {
-                            sort = plants[j].name
-                            plants[j].name = plants[j + 1].name
-                            plants[j + 1].name = sort
-                        }
-                    };
-                };
+                const sortedPlants = [...plants].sort((a, b) => {
+                    return b.name.localeCompare(a.name);
+                });
                 renderPlants(plants);
             }
 
@@ -457,10 +454,3 @@ function liveSearch(plants) {
     })
 
 };
-
-
-function HandlStock(stock) {
-    if (stock === 0) {
-        return
-    }
-}
