@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+
+    <title>FloraDesk</title>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            <h1>
+                <img src="images/FloraDesk Greenhouse Nursery Logo.png" alt="FloraDesk">
+            </h1>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#dashboard">
+                <span class="material-symbols-outlined" aria-hidden="true">
+                    dashboard
+                </span>
+                Tableau de bord
+            </a>
+
+            <a href="#meteo">
+                <span class="material-symbols-outlined" aria-hidden="true">
+                    partly_cloudy_day
+                </span>
+                Météo agricole
+            </a>
+
+            <a href="#inventaire">
+                <span class="material-symbols-outlined" aria-hidden="true">
+                    inventory_2
+                </span>
+                Inventaire
+            </a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <a href="#ajoute" class="add-plant">
+                <span class="material-symbols-outlined" aria-hidden="true">
+                    add
+                </span>
+                Ajouter une plante
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <div class="overview">
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section id="dashboard" class="dash-section">
+
+                <div class="dash-title-box">
+                    <h2>Tableau de bord</h2>
+                    <p>Vue globale de votre stock en pépinière.</p>
+                </div>
+
+                <div class="dash-cards-container">
+
+                    <div id="total-references" class="dash-card">
+
+                        <span class="material-symbols-outlined">
+                            potted_plant
+                        </span>
+
+                        <h3>Références</h3>
+                        <p class="dash-val" id="totale-plants"></p>
+                        <p class="dash-sub">Nombre de fiches de plantes</p>
+
+                    </div>
+
+                    <div id="total-quantity" class="dash-card">
+
+                        <span class="material-symbols-outlined">
+                            inventory_2
+                        </span>
+
+                        <h3>Quantité totale</h3>
+                        <p class="dash-val" id="Q-totale">— unités</p>
+                        <p class="dash-sub">Nombre total de plantes en stock</p>
+
+                    </div>
+
+                    <div id="total-value" class="dash-card">
+
+                        <span class="material-symbols-outlined">
+                            payments
+                        </span>
+
+                        <h3>Valeur du stock</h3>
+                        <div class="unitOFValueOFstock">
+                            <p class="dash-val" id="Val-of-stock">— DH</p>
+                            <span class="dash-val" id="Val-of-stock">DH</span>
+                        </div>
+                        <p class="dash-sub">Valeur financière de toutes les plantes</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= METEO ================= -->
+
+            <section id="meteo" class="meteo-section">
+
+                <div class="meteo-header">
+
+                    <div>
+                        <h2>Météo agricole</h2>
+                    </div>
+
+                    <div class="meteo-select-box">
+
+                        <label for="city">Sélectionner une ville</label>
+
+                        <select id="city" name="city">
+
+                            <option value="DEFAULT" selected disabled>Toutes</option>
+                            <option value="Agadir">Agadir</option>
+                            <option value="Ahfir">Ahfir</option>
+                            <option value="Ain Harrouda">Ain Harrouda</option>
+                            <option value="Ait Melloul">Ait Melloul</option>
+                            <option value="Al Hoceima">Al Hoceima</option>
+                            <option value="Asilah">Asilah</option>
+                            <option value="Azemmour">Azemmour</option>
+                            <option value="Azilal">Azilal</option>
+                            <option value="Azrou">Azrou</option>
+                            <option value="Ben Guerir">Ben Guerir</option>
+                            <option value="Beni Mellal">Beni Mellal</option>
+                            <option value="Benslimane">Benslimane</option>
+                            <option value="Berkane">Berkane</option>
+                            <option value="Berrechid">Berrechid</option>
+                            <option value="Bouarfa">Bouarfa</option>
+                            <option value="Boujdour">Boujdour</option>
+                            <option value="Boulemane">Boulemane</option>
+                            <option value="Bouskoura">Bouskoura</option>
+                            <option value="Bouznika">Bouznika</option>
+                            <option value="Casablanca">Casablanca</option>
+                            <option value="Chefchaouen">Chefchaouen</option>
+                            <option value="Chichaoua">Chichaoua</option>
+                            <option value="Dakhla">Dakhla</option>
+                            <option value="Dar Bouazza">Dar Bouazza</option>
+                            <option value="Demnate">Demnate</option>
+                            <option value="Drarga">Drarga</option>
+                            <option value="El Aioun Sidi Mellouk">El Aioun Sidi Mellouk</option>
+                            <option value="El Hajeb">El Hajeb</option>
+                            <option value="El Jadida">El Jadida</option>
+                            <option value="El Kelaa des Sraghna">El Kelaa des Sraghna</option>
+                            <option value="Erfoud">Erfoud</option>
+                            <option value="Errachidia">Errachidia</option>
+                            <option value="Es-Semara">Es-Semara</option>
+                            <option value="Essaouira">Essaouira</option>
+                            <option value="Fes">Fes</option>
+                            <option value="Figuig">Figuig</option>
+                            <option value="Fnideq">Fnideq</option>
+                            <option value="Fquih Ben Salah">Fquih Ben Salah</option>
+                            <option value="Guelmim">Guelmim</option>
+                            <option value="Guercif">Guercif</option>
+                            <option value="Had Soualem">Had Soualem</option>
+                            <option value="Ifrane">Ifrane</option>
+                            <option value="Imzouren">Imzouren</option>
+                            <option value="Inezgane">Inezgane</option>
+                            <option value="Jerada">Jerada</option>
+                            <option value="Kasba Tadla">Kasba Tadla</option>
+                            <option value="Kenitra">Kenitra</option>
+                            <option value="Khemisset">Khemisset</option>
+                            <option value="Khenifra">Khenifra</option>
+                            <option value="Khouribga">Khouribga</option>
+                            <option value="Ksar El Kebir">Ksar El Kebir</option>
+                            <option value="Laayoune">Laayoune</option>
+                            <option value="Larache">Larache</option>
+                            <option value="Lqliaa">Lqliaa</option>
+                            <option value="Marrakesh">Marrakesh</option>
+                            <option value="Martil">Martil</option>
+                            <option value="M'diq">M'diq</option>
+                            <option value="Mechra Bel Ksiri">Mechra Bel Ksiri</option>
+                            <option value="Mediouna">Mediouna</option>
+                            <option value="Meknes">Meknes</option>
+                            <option value="Midelt">Midelt</option>
+                            <option value="Missour">Missour</option>
+                            <option value="Mohammedia">Mohammedia</option>
+                            <option value="Moulay Idriss Zerhoun">Moulay Idriss Zerhoun</option>
+                            <option value="Nador">Nador</option>
+                            <option value="Ouarzazate">Ouarzazate</option>
+                            <option value="Ouazzane">Ouazzane</option>
+                            <option value="Oued Zem">Oued Zem</option>
+                            <option value="Oujda">Oujda</option>
+                            <option value="Oulad Teima">Oulad Teima</option>
+                            <option value="Rabat">Rabat</option>
+                            <option value="Rissani">Rissani</option>
+                            <option value="Safi">Safi</option>
+                            <option value="Sale">Sale</option>
+                            <option value="Sefrou">Sefrou</option>
+                            <option value="Settat">Settat</option>
+                            <option value="Sidi Bennour">Sidi Bennour</option>
+                            <option value="Sidi Ifni">Sidi Ifni</option>
+                            <option value="Sidi Kacem">Sidi Kacem</option>
+                            <option value="Sidi Slimane">Sidi Slimane</option>
+                            <option value="Sidi Yahya El Gharb">Sidi Yahya El Gharb</option>
+                            <option value="Skhirat">Skhirat</option>
+                            <option value="Souk El Arbaa">Souk El Arbaa</option>
+                            <option value="Tahla">Tahla</option>
+                            <option value="Taliouine">Taliouine</option>
+                            <option value="Tan-Tan">Tan-Tan</option>
+                            <option value="Tangier">Tangier</option>
+                            <option value="Taounate">Taounate</option>
+                            <option value="Taourirt">Taourirt</option>
+                            <option value="Tarfaya">Tarfaya</option>
+                            <option value="Taroudant">Taroudant</option>
+                            <option value="Tata">Tata</option>
+                            <option value="Taza">Taza</option>
+                            <option value="Temara">Temara</option>
+                            <option value="Tetouan">Tetouan</option>
+                            <option value="Tiflet">Tiflet</option>
+                            <option value="Tinghir">Tinghir</option>
+                            <option value="Tiznit">Tiznit</option>
+                            <option value="Youssoufia">Youssoufia</option>
+                            <option value="Zagora">Zagora</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="weather-data">
+
+                    <div class="weather-item">
+
+                        <span class="material-symbols-outlined">
+                            thermostat
+                        </span>
+
+                        <p>Température</p>
+                        <div class="temperature">
+                            <p id="temperature"></p>
+                            <span id="temperature">°C</span>
+                        </div>
+
+
+                    </div>
+
+                    <div class="weather-item">
+
+                        <span class="material-symbols-outlined">
+                            air
+                        </span>
+
+                        <p>Vent</p>
+                        <div class="wind">
+                            <p id="wind"></p>
+                            <span id="wind">km/h</span>
+                        </div>
+
+
+                    </div>
+
+                    <div class="weather-item">
+
+                        <span class="material-symbols-outlined">
+                            rainy
+                        </span>
+
+                        <p>Précipitations</p>
+                        <div class="precipitation">
+                            <p id="precipitation"></p>
+                            <span id="precipitation">mm</span>
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ================= MANAGEMENT ================= -->
+
+        <div class="management">
+
+            <!-- ================= INVENTAIRE ================= -->
+
+            <section id="inventaire" class="inventory-section">
+
+                <div class="inventory-header">
+
+                    <h2>Inventaire des plantes</h2>
+
+                    <p>Consulter et gérer les références en stock.</p>
+
+                </div>
+
+
+                <!-- Recherche, filtre et tri -->
+
+                <div id="inventory-toolbar">
+
+                    <div>
+
+                        <label for="search">Recherche</label>
+
+                        <input type="text" id="searchByName" placeholder="Rechercher">
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="filter-category">Catégorie</label>
+
+                        <select id="filter-category">
+
+                            <option value="all">Toutes</option>
+
+                            <option value="Aromatique">
+                                Aromatique
+                            </option>
+
+                            <option value="Plante d'intérieur">
+                                Plante d'intérieur
+                            </option>
+
+                            <option value="Arbre fruitier">
+                                Arbre fruitier
+                            </option>
+
+                            <option value="Succulente">
+                                Succulente
+                            </option>
+
+                            <option value="Plante ornementale">
+                                Plante ornementale
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="sort">Trier par</label>
+
+                        <select id="sort">
+                            <option value="all">Toutes</option>
+
+                            <option value="AZ" class="AZ">
+                                Nom (A-Z)
+                            </option>
+
+                            <option value="name-desc">
+                                Nom (Z-A)
+                            </option>
+
+                            <option value="price-asc">
+                                Prix croissant
+                            </option>
+
+                            <option value="price-desc">
+                                Prix décroissant
+                            </option>
+
+                            <option value="stock-asc">
+                                Stock croissant
+                            </option>
+
+                            <option value="stock-desc">
+                                Stock décroissant
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Liste des plantes -->
+
+                <div id="plants-grid" class="plants-grid">
+
+                    <article class="plant-card">
+
+
+
+                        <img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="Menthe Verte">
+
+
+
+
+                        <div class="plant-details">
+
+                            <div class="plant-info">
+
+                                <span>Aromatique</span>
+
+                                <h3>Menthe Verte</h3>
+
+                                <p>Mentha spicata</p>
+
+                                <p>Mi-ombre</p>
+
+                                <p>Arrosage fréquent</p>
+
+                            </div>
+
+
+                            <div class="plant-stock">
+
+                                <p>Stock : 46</p>
+
+                                <p>15 DH</p>
+
+                                <span>Stock disponible</span>
+
+                            </div>
+
+
+                            <div class="plant-actions">
+
+                                <button type="button">
+                                    Modifier
+                                </button>
+
+                                <button type="button">
+                                    Supprimer
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FORMULAIRE ================= -->
+
+            <section id="ajoute" class="form-ajoute">
+
+                <div class="form-title-box">
+                    <h2>+ Ajouter une plante</h2>
+                    <p>Créer une nouvelle référence</p>
+                </div>
+
+                <form id="form" class="plant-form-box">
+
+                    <div class="common-name">
+
+                        <label for="name">Nom commun *</label>
+
+                        <input type="text" id="name" name="name" placeholder="Ex : Menthe Verte" required>
+
+                    </div>
+
+
+                    <div class="scientific-name">
+
+                        <label for="scientificName">
+                            Nom scientifique *
+                        </label>
+
+                        <input type="text" id="scientificName" name="scientificName" placeholder="Ex : Mentha spicata"
+                            required>
+
+                    </div>
+
+
+                    <div class="category">
+
+                        <label for="category">Catégorie *</label>
+
+                        <select id="category" name="category" required>
+
+                            <option value="" disabled selected>
+                                Choisir
+                            </option>
+
+                            <option value="Aromatique">
+                                Aromatique
+                            </option>
+
+                            <option value="Plante d'intérieur">
+                                Plante d'intérieur
+                            </option>
+
+                            <option value="Arbre fruitier">
+                                Arbre fruitier
+                            </option>
+
+                            <option value="Succulente">
+                                Succulente
+                            </option>
+
+                            <option value="Plante ornementale">
+                                Plante ornementale
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="exposition">
+
+                        <label for="exposition">Exposition *</label>
+
+                        <select id="exposition" name="exposition" required>
+
+                            <option value="" disabled selected>
+                                Choisir
+                            </option>
+
+                            <option value="Plein soleil">
+                                Plein soleil
+                            </option>
+
+                            <option value="Mi-ombre">
+                                Mi-ombre
+                            </option>
+
+                            <option value="Ombre">
+                                Ombre
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="watering">
+
+                        <label for="watering">Arrosage *</label>
+
+                        <select id="watering" name="watering" required>
+
+                            <option value="" disabled selected>
+                                Choisir
+                            </option>
+
+                            <option value="Faible">Faible</option>
+
+                            <option value="Modéré">Modéré</option>
+
+                            <option value="Fréquent">Fréquent</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="quantity">
+
+                        <label for="quantity">Quantité *</label>
+
+                        <input type="number" id="quantity" name="quantity" placeholder="0" min="0" step="1" required>
+
+                    </div>
+
+
+                    <div class="unit-price">
+
+                        <label for="price">
+                            Prix unitaire (DH) *
+                        </label>
+
+                        <input type="number" id="price" name="price" placeholder="0.00" min="0" step="0.01" required>
+
+                    </div>
+
+
+                    <div class="image-url">
+
+                        <label for="image">URL image</label>
+
+                        <input type="url" id="image" name="image" placeholder="https://..." required>
+
+                    </div>
+
+
+                    <div class="form-btn-box">
+
+                        <button id="submit-button">
+                            Ajouter la plante
+                        </button>
+
+                        <button type="reset">
+                            Réinitialiser
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-left">
+
+            <div>
+
+                <img src="images/FloraDesk Greenhouse Nursery Logo.png" alt="FloraDesk">
+
+            </div>
+
+            <small>
+                Gestion d'inventaire et météo agricole
+            </small>
+
+        </div>
+
+        <div class="footer-right">
+
+            <small>
+                © 2026 FloraDesk - Projet de soutenance croisée
+            </small>
+
+        </div>
+
+    </footer>
+
+    <dialog id="edit-dialog">
+
+        <h2>Modifier la plante</h2>
+
+        <form id="edit-form" class="plant-form-box" novalidate>
+
+            <div class="common-name">
+                <label for="edit-name">Nom commun *</label>
+
+                <input type="text" id="edit-name" name="name" placeholder="Ex : Menthe Verte" required disabled>
+            </div>
+
+            <div class="scientific-name">
+                <label for="edit-scientificName">
+                    Nom scientifique *
+                </label>
+
+                <input type="text" id="edit-scientificName" name="scientificName" placeholder="Ex : Mentha spicata"
+                    required disabled>
+            </div>
+
+            <div class="category">
+                <label for="edit-category">Catégorie *</label>
+
+                <select id="edit-category" name="category" required disabled>
+
+                    <option value="" disabled selected>Choisir</option>
+
+                    <option value="Aromatique">Aromatique</option>
+
+                    <option value="Plante d'intérieur">
+                        Plante d'intérieur
+                    </option>
+
+                    <option value="Arbre fruitier">
+                        Arbre fruitier
+                    </option>
+
+                    <option value="Succulente">Succulente</option>
+
+                    <option value="Plante ornementale">
+                        Plante ornementale
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="exposition">
+                <label for="edit-exposition">Exposition *</label>
+
+                <select id="edit-exposition" name="exposition" required disabled>
+
+                    <option value="" disabled selected>Choisir</option>
+
+                    <option value="Plein soleil">Plein soleil</option>
+
+                    <option value="Mi-ombre">Mi-ombre</option>
+
+                    <option value="Ombre">Ombre</option>
+
+                </select>
+            </div>
+
+            <div class="watering">
+                <label for="edit-watering">Arrosage *</label>
+
+                <select id="edit-watering" name="watering" required disabled>
+
+                    <option value="" disabled selected>Choisir</option>
+
+                    <option value="Faible">Faible</option>
+
+                    <option value="Modéré">Modéré</option>
+
+                    <option value="Fréquent">Fréquent</option>
+
+                </select>
+            </div>
+
+            <div class="quantity">
+                <label for="edit-quantity">Quantité *</label>
+
+                <input type="number" id="edit-quantity" name="quantity" placeholder="0" min="0" step="1" required>
+            </div>
+
+            <div class="unit-price">
+                <label for="edit-price">Prix unitaire (DH) *</label>
+
+                <input type="number" id="edit-price" name="price" placeholder="0.00" min="0" step="0.01" required>
+            </div>
+
+            <div class="image-url">
+                <label for="edit-image">URL image *</label>
+
+                <input type="url" id="edit-image" name="image" placeholder="https://..." disabled>
+            </div>
+
+            <div class="form-btn-box">
+
+                <button type="submit" id="edit-submit">
+                    Enregistrer les modifications
+                </button>
+
+                <button type="button" id="close-dialog">
+                    Annuler
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+    <script src="script.js"></script>
+</body>
+
+</html>
