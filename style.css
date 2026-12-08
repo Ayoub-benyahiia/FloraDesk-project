@@ -1,0 +1,444 @@
+/* Header */
+
+header {
+    background-color: #16611a;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation a,
+.add-plant {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.navigation a {
+    font-weight: 500;
+    gap: 6px;
+}
+
+.navigation a:hover {
+    color: #a8df8e;
+}
+
+.add-plant {
+    background-color: #2e6930;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    gap: 8px;
+}
+
+.add-plant:hover,
+.form-btn-box button[type="submit"]:hover {
+    background-color: #387c3b;
+}
+
+/* Dashboard, météo et formulaire */
+
+.dash-section,
+.meteo-section,
+.form-ajoute {
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.dash-section,
+.form-ajoute {
+    background-color: white;
+}
+
+.dash-title-box h2,
+.form-title-box h2 {
+    color: #1e4620;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.dash-title-box p,
+.form-title-box p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Dashboard */
+
+.overview {
+    display: flex;
+    justify-content: space-around;
+}
+
+.dash-title-box p {
+    font-size: 18px;
+}
+
+.dash-cards-container,
+.weather-data {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dash-card {
+    flex: 1;
+    min-width: 200px;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#total-references {
+    background-color: #e6f2e6;
+    color: #1e4620;
+}
+
+#total-quantity {
+    background-color: #e8f0fe;
+    color: #1a4b8c;
+}
+
+#total-value {
+    background-color: #fef3e0;
+    color: #8c581a;
+}
+
+.dash-card h3 {
+    font-size: 25px;
+}
+
+.dash-val {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.dash-sub {
+    font-size: 12px;
+}
+
+/* Météo */
+
+.meteo-section {
+    background-color: #1e4620;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.meteo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.meteo-header h2 {
+    font-size: 28px;
+}
+
+.meteo-select-box,
+#inventory-toolbar > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.meteo-select-box label {
+    font-size: 20px;
+}
+
+.meteo-select-box select {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+}
+
+.weather-item {
+    flex: 1;
+    min-width: 120px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.weather-item p {
+    font-size: 20px;
+    color: #d4ebd4;
+}
+
+.weather-item p:last-of-type {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Formulaire */
+
+.form-ajoute {
+    flex: 1;
+    min-width: 300px;
+}
+
+.form-title-box p {
+    font-size: 16px;
+}
+
+.plant-form-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.plant-form-box label,
+#inventory-toolbar label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+}
+
+.plant-form-box label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.plant-form-box input,
+.plant-form-box select,
+#inventory-toolbar input,
+#inventory-toolbar select {
+    width: 100%;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.plant-form-box input,
+.plant-form-box select {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.plant-form-box input:focus,
+.plant-form-box select:focus {
+    border-color: #2e6930;
+}
+
+.form-btn-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-btn-box button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-btn-box button[type="submit"] {
+    background-color: #2e6930;
+    color: white;
+}
+
+.form-btn-box button[type="reset"] {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.form-btn-box button[type="reset"]:hover {
+    background-color: #d0d0d0;
+}
+
+/* Recherche, filtre et tri */
+
+#inventory-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#inventory-toolbar > div {
+    flex: 1;
+}
+
+#inventory-toolbar input,
+#inventory-toolbar select {
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    background-color: white;
+}
+
+/* Cartes des plantes */
+
+
+.plants-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.plant-card {
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: #1e4620 5px solid;
+
+   
+}
+/* .plant-card :hover{
+    
+    transform:translatey(-5%) */
+/* } */
+.plant-details{
+    padding: 30px;
+}
+
+ .plant-actions{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 15px;
+      
+
+    }
+.plant-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    
+}
+
+
+
+/* Footer */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #16611a;
+    padding: 20px 30px;
+    border-radius: 8px;
+    border-top: 1px solid #ddd;
+    margin-top: 40px;
+    color: #666;
+    font-size: 14px;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-left img {
+    height: 35px;
+    width: auto;
+}
+
+.footer-right small {
+    color: #888;
+}
+
+.plant-card .img{
+    width: auto;
+    height: auto;
+    object-fit: cover;
+}
+.plant-card{
+width: 100%;
+height: 100%;
+
+}
+
+/* Dialog */
+#edit-dialog {
+    width: min(600px, 90vw);
+    max-height: 90vh;
+    box-sizing: border-box;
+    margin: auto;
+    padding: 25px;
+    border: none;
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+/* Background du dialog */
+#edit-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Titre du dialog */
+#edit-dialog h2 {
+    color: #16611a;
+    margin-bottom: 20px;
+}
+
+
+.temperature{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wind{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.precipitation{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.unitOFValueOFstock{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
