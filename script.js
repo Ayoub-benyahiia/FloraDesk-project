@@ -31,6 +31,7 @@ const editScientificName = document.getElementById('edit-scientificName')
 const editQuantity = document.getElementById('edit-quantity')
 const editPrice = document.getElementById('edit-price')
 const editImage = document.getElementById('edit-image')
+const editCategory = document.getElementById('edit-category')
 
 let plants = [];
 
@@ -103,8 +104,6 @@ async function renderPlants(plants) {
 
                                 <p> Price: ${plant.price} DH</p>
 
-                                <span>Stock disponible</span>
-
                             </div>
 
 
@@ -152,16 +151,14 @@ function createPlant({ name, scientificName, category, exposition, watering, pri
     return plant;
 }
 // function formValidation +
+const regexNom = /^[a-zA-ZÀ-ÿ '-]{3,}$/;
+const regexScientifique = /^[a-zA-Z -]{3,}$/;
+const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
+const regexQuantity = /^[0-9]+$/;
+const regexUrl = /^https?:\/\/\S+$/;
+
 
 function formValidation() {
-
-    const regexNom = /^[a-zA-ZÀ-ÿ '-]{3,}$/;
-    const regexScientifique = /^[a-zA-Z -]{3,}$/;
-    const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
-    const regexQuantity = /^[0-9]+$/;
-    const regexUrl = /^https?:\/\/\S+$/;
-
-
     form.addEventListener("submit", (event) => {
         event.preventDefault();
 
@@ -271,7 +268,18 @@ plantsContainer.addEventListener('click', function (event) {
     // console.log(event.target);
     if (event.target.classList.contains("delete-btn")) {
         const id = event.target.dataset.id;
-        deletePlant(id)
+        Swal.fire({
+            title: "Supprimer cette plante ?",
+            text: "Cette action est irréversible.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Oui, supprimer",
+            cancelButtonText: "Annuler"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                deletePlant(id);
+            }
+        });
     }
 
     if (event.target.classList.contains("edit-btn")) {
@@ -292,7 +300,7 @@ plantsContainer.addEventListener('click', function (event) {
         editName.value = name
         editScientificName.value = scientificName
         editQuantity.value = quantity
-
+        editCategory.value = Category
         editPrice.value = price
         editImage.value = image
         dialog.showModal()
@@ -304,13 +312,35 @@ plantsContainer.addEventListener('click', function (event) {
 // enregistrer form of edit 
 btnEngistrer.addEventListener('click', function (e) {
     e.preventDefault()
-    const data = new FormData(editForm);
-    // console.log(data);
-    const entries = data.entries();
-    const change = Object.fromEntries(entries);
-    modifierPlant(plantId, change)
-    renderPlants(plants)
-    dialog.close()
+    if (regexQuantity.test(editQuantity.value) === false) {
+        confirm("Saisissez une quantité entière supérieure ou égale à zéro.")
+        editQuantity.focus()
+        return
+    }
+    if (regexPrix.test(editPrice.value) === false) {
+        confirm("Saisissez un prix supérieur ou égal à zéro, par exemple 61 ou 61.50.");
+        editPrice.focus();
+        return
+    }
+    Swal.fire({
+        target :dialog,
+        title: "Enregistrer les modifications ?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Oui, enregistrer",
+        cancelButtonText: "Annuler"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const data = new FormData(editForm);
+            const entries = data.entries();
+            const change = Object.fromEntries(entries);
+
+            modifierPlant(plantId, change)
+            renderPlants(plants)
+            dialog.close()
+        }
+    });
+
 })
 // button anulle 
 closeDialog.addEventListener('click', function () {
@@ -430,7 +460,7 @@ function liveSearch(plants) {
                 const sortedPlants = [...plants].sort((a, b) => {
                     return b.name.localeCompare(a.name);
                 });
-                renderPlants(plants);
+                renderPlants(sortedPlants);
             }
 
             if (e.target.value == "price-asc") {
@@ -442,11 +472,11 @@ function liveSearch(plants) {
                 renderPlants(PlantsByPrixDeCroi);
             }
             if (e.target.value == "stock-asc") {
-                const PlantsByStockCroi = [...plants].sort((a, b) => a.price - b.price)
+                const PlantsByStockCroi = [...plants].sort((a, b) => a.quantity - b.quantity)
                 renderPlants(PlantsByStockCroi);
             }
             if (e.target.value == "stock-desc") {
-                const PlantsByStockDeCroi = [...plants].sort((a, b) => a.price - b.price)
+                const PlantsByStockDeCroi = [...plants].sort((a, b) => b.quantity - a.quantity)
                 renderPlants(PlantsByStockDeCroi);
             }
         })
