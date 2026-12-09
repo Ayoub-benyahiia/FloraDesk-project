@@ -448,7 +448,6 @@ function liveSearch(plants) {
         })
         renderPlants(searchedPlants)
 
-
         // Sort parte 
         tri.addEventListener("change", (e) => {
             if (e.target.value == "AZ") {

@@ -502,3 +502,46 @@ height: 100%;
     padding: 3px 8px;
     border-radius: 6px;
 }
+
+/* Tablette */
+@media (max-width: 900px) {
+    .plants-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    header,
+    .navigation,
+    #inventory-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .overview {
+        flex-direction: column;
+    }
+}
+
+/* Téléphone */
+@media (max-width: 600px) {
+    .plants-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header,
+    footer,
+    .meteo-header,
+    .dash-cards-container,
+    #inventory-toolbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-ajoute,
+    .dash-card {
+        min-width: 0;
+    }
+
+    .plant-form-box input,
+    .plant-form-box select {
+        box-sizing: border-box;
+    }
+}
